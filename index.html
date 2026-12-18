@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeAlpha — Language Translation Tool</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Language Translation Tool</h1>
+        <p class="subtitle">Multi-provider translation engine with auto-detection, copy, and text-to-speech</p>
+      </div>
+      <div class="header-actions">
+        <span id="healthBadge" class="badge badge-neutral">Connecting...</span>
+        <a href="/docs" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">API Docs</a>
+      </div>
+    </header>
+
+    <main class="card translator-card">
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="sourceLang">Source Language</label>
+          <select id="sourceLang" aria-label="Source Language">
+            <option value="auto">Auto-detect</option>
+          </select>
+        </div>
+
+        <button id="swapBtn" type="button" class="btn btn-icon" title="Swap languages" aria-label="Swap languages">
+          ⇄
+        </button>
+
+        <div class="control-group">
+          <label for="targetLang">Target Language</label>
+          <select id="targetLang" aria-label="Target Language"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="providerSelect">Provider</label>
+          <select id="providerSelect" aria-label="Translation Provider">
+            <option value="auto">Auto (Best Available)</option>
+            <option value="google">Google Cloud Translate</option>
+            <option value="azure">Microsoft Azure Translator</option>
+            <option value="mymemory">MyMemory Public API</option>
+            <option value="offline">Offline Fallback</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panels">
+        <section class="panel">
+          <div class="panel-header">
+            <span>Input Text</span>
+            <span id="charCount" class="muted">0 / 5000</span>
+          </div>
+          <textarea
+            id="sourceText"
+            rows="6"
+            maxlength="5000"
+            placeholder="Enter text to translate..."
+          ></textarea>
+          <div class="panel-footer">
+            <div class="samples">
+              <span class="muted">Try:</span>
+              <button type="button" class="chip" data-sample="Hello world">Hello world</button>
+              <button type="button" class="chip" data-sample="Welcome to CodeAlpha">Welcome to CodeAlpha</button>
+              <button type="button" class="chip" data-sample="Artificial intelligence is transforming the world">AI sentence</button>
+            </div>
+            <div class="action-row">
+              <button id="clearBtn" type="button" class="btn btn-secondary">Clear</button>
+              <button id="translateBtn" type="button" class="btn btn-primary">Translate</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <span>Translated Output</span>
+            <span id="detectedMeta" class="muted"></span>
+          </div>
+          <div id="outputBox" class="output-box empty" aria-live="polite">
+            Translation will appear here.
+          </div>
+          <div id="fallbackNotice" class="notice hidden"></div>
+          <div class="panel-footer">
+            <div id="providerMeta" class="muted"></div>
+            <div class="action-row">
+              <button id="speakBtn" type="button" class="btn btn-secondary" disabled>🔊 Listen</button>
+              <button id="copyBtn" type="button" class="btn btn-secondary" disabled>📋 Copy</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="statusBanner" class="status-banner hidden" role="alert"></div>
+    </main>
+
+    <section class="card history-card">
+      <div class="history-header">
+        <h2>Recent Translations</h2>
+        <button id="clearHistoryBtn" type="button" class="btn btn-secondary btn-sm">Clear History</button>
+      </div>
+      <div id="historyList" class="history-list empty-state">
+        No translations yet. Submit a translation above to build history.
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
